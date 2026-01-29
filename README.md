@@ -1,14 +1,14 @@
 ---
-title: Streamlit Template Space
+title: CS553 Case Study 1
 emoji: 🚀
 colorFrom: red
 colorTo: red
 sdk: docker
 app_port: 8501
 tags:
-  - streamlit
+- streamlit
 pinned: false
-short_description: Streamlit template space
+short_description: 'CS553, Case Study 1. Team: Sai Teja Sunku, Ishaan Patel'
 ---
 
 # Welcome to Streamlit!
