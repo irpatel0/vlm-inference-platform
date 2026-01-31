@@ -11,9 +11,19 @@ pinned: false
 short_description: 'CS553, Case Study 1. Team: Sai Teja Sunku, Ishaan Patel'
 ---
 
-# Welcome to Streamlit!
+# CS 553 Case Study 1
 
-Edit `/src/streamlit_app.py` to customize this app to your heart's desire. :heart:
+## Team Members
+- Sai Teja Sunku
+- Ishaan Patel
 
-If you have any questions, checkout our [documentation](https://docs.streamlit.io) and [community
-forums](https://discuss.streamlit.io).
+## Idea
+Image-Text to Test chatbot
+
+## Models
+Inference: https://huggingface.co/google/gemma-3-27b-it  
+Local: https://huggingface.co/google/gemma-3-4b-it  
+
+## Hugging Face Spaces
+https://huggingface.co/spaces/saitejas/CS553-Case-Study-1
+
