@@ -1,42 +1,69 @@
-import altair as alt
-import numpy as np
-import pandas as pd
 import streamlit as st
 
-"""
-# Welcome to Streamlit!
+st.set_page_config(page_title="VLM Chat", page_icon=":robot_face:", layout="wide")
+st.title("VLM Chat")
+st.write("Upload an image and ask a question")
 
-Edit `/streamlit_app.py` to customize this app to your heart's desire :heart:.
-If you have any questions, checkout our [documentation](https://docs.streamlit.io) and [community
-forums](https://discuss.streamlit.io).
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+if "intro_msg" not in st.session_state:
+    st.session_state.intro_msg = False
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+if "uploaded_image" not in st.session_state:
+    st.session_state.uploaded_image = None
 
-In the meantime, below is an example of what you can do with just a few lines of code:
-"""
+if not st.session_state.intro_msg:
+    intro_msg = "I am a helpful chatbot to answer your questions about the uploaded image"
+    st.session_state.chat_history.append(("assistant", intro_msg))
+    st.session_state.intro_msg = True
+    
+for role, msg in st.session_state.chat_history:
+    st.chat_message(role).markdown(msg)
 
-st.title("First Sync")
+with st.sidebar:
+    use_local_model = st.checkbox("Use local model", value=False)
+    hf_token = st.text_input("Hugging Face Token", type="password")
+    hf_btn = st.button("Login")
 
-num_points = st.slider("Number of points in spiral", 1, 10000, 1100)
-num_turns = st.slider("Number of turns in spiral", 1, 300, 31)
+if hf_btn:
+    login_result = True #call function to login
+    if login_result:
+        st.session_state.logged_in = True
+        st.success("Login successful")
+    else:
+        st.error("Failed to login")
 
-indices = np.linspace(0, 1, num_points)
-theta = 2 * np.pi * num_turns * indices
-radius = indices
 
-x = radius * np.cos(theta)
-y = radius * np.sin(theta)
+if st.session_state.logged_in:
+    image = st.file_uploader("Upload an image", type=["png", "jpg", "jpeg"])
+    st.session_state.uploaded_image = image
+    query = st.chat_input("Ask a question about the image")
 
-df = pd.DataFrame({
-    "x": x,
-    "y": y,
-    "idx": indices,
-    "rand": np.random.randn(num_points),
-})
+    if query:
+        if st.session_state.uploaded_image is None:
+            st.error("Please upload an image")
+        else:
+            st.chat_message("user").markdown(query)
 
-st.altair_chart(alt.Chart(df, height=700, width=700)
-    .mark_point(filled=True)
-    .encode(
-        x=alt.X("x", axis=None),
-        y=alt.Y("y", axis=None),
-        color=alt.Color("idx", legend=None, scale=alt.Scale()),
-        size=alt.Size("rand", legend=None, scale=alt.Scale(range=[1, 150])),
-    ))
+            with st.spinner("Processing..."):
+                # Convert chat history to a concatenated string 
+                chat_history_str = "\n".join([f"{role}: {msg}" for role, msg in st.session_state.chat_history])
+                
+                if use_local_model:
+                    response = query #call function with local model
+                else:
+                    response = query #call function with inference model
+                
+                # result = response.json()
+                # output = result.get("response", "No response received")
+                result = response
+                output = result
+            
+            st.chat_message("assistant").markdown(output)
+
+            # Add to history after successful response
+            st.session_state.chat_history.append(("user", query))
+            st.session_state.chat_history.append(("assistant", output))
+            # print(st.session_state.chat_history)
+    
