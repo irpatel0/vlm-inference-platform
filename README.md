@@ -18,7 +18,7 @@ short_description: 'CS553, Case Study 1. Team: Sai Teja Sunku, Ishaan Patel'
 - Ishaan Patel
 
 ## Idea
-Image-Text to Test chatbot
+Image-Text to Text chatbot
 
 ## Models
 Inference: https://huggingface.co/google/gemma-3-27b-it  

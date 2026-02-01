@@ -9,6 +9,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
+COPY .streamlit/config.toml /app/.streamlit/config.toml
 COPY src/ ./src/
 
 RUN pip3 install -r requirements.txt

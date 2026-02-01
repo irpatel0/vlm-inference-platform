@@ -1,4 +1,5 @@
 import streamlit as st
+from db import create_connection, create_table, insert_log, close_connection
 
 st.set_page_config(page_title="VLM Chat", page_icon=":robot_face:", layout="wide")
 st.title("VLM Chat")
@@ -12,10 +13,15 @@ if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 if "uploaded_image" not in st.session_state:
     st.session_state.uploaded_image = None
+if "db_connection" not in st.session_state:
+    conn, cursor = create_connection()
+    create_table(conn, cursor)
+    st.session_state.db_conn = conn
+    st.session_state.db_cursor = cursor
+
 
 if not st.session_state.intro_msg:
     intro_msg = "I am a helpful chatbot to answer your questions about the uploaded image"
-    st.session_state.chat_history.append(("assistant", intro_msg))
     st.session_state.intro_msg = True
     
 for role, msg in st.session_state.chat_history:
@@ -66,4 +72,12 @@ if st.session_state.logged_in:
             st.session_state.chat_history.append(("user", query))
             st.session_state.chat_history.append(("assistant", output))
             # print(st.session_state.chat_history)
-    
+
+            try:
+                insert_log(st.session_state.db_conn, 
+                st.session_state.db_cursor, 
+                "hf-local" if use_local_model else "hf-inference", 
+                query, output, chat_history_str)
+            except Exception as e:
+                st.error(f"Failed to insert log: {str(e)}")
+
