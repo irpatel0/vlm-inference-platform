@@ -7,7 +7,10 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-def generate_response(img, query, using_local_model):
+def generate_response(input_img, query, using_local_model):
+
+    #streamlit input to PIL image
+    img = Image.open(input_img)
 
     #Changing the PIL image to bytes so we can pass it into the message
     buffer = io.BytesIO()
@@ -77,7 +80,7 @@ def generate_response(img, query, using_local_model):
     return response
 
 
-img_as_pil = Image.open('test_img.jpg')
+# img_as_pil = Image.open('test_img.jpg')
 
-print(generate_response(img_as_pil, "what color is the car", True))
-print(generate_response(img_as_pil, "what color is the car", False))
+# print(generate_response(img_as_pil, "what color is the car", True))
+# print(generate_response(img_as_pil, "what color is the car", False))
