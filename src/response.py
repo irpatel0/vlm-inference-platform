@@ -45,7 +45,8 @@ def generate_response(img, query, using_local_model):
             )
 
         output = pipe(messages, max_new_tokens=200)
-        print(output[0]["generated_text"][-1]["content"])
+
+        response = output[0]["generated_text"][-1]["content"]
 
     else:
         print("API")
