@@ -58,9 +58,9 @@ if st.session_state.logged_in:
                 chat_history_str = "\n".join([f"{role}: {msg}" for role, msg in st.session_state.chat_history])
                 
                 if use_local_model:
-                    response = rp.generate_response(image, query, True)
+                    response = rp.generate_response(image, query, True, chat_history_str)
                 else:
-                    response = rp.generate_response(image, query, False)
+                    response = rp.generate_response(image, query, False, chat_history_str)
                 
                 # result = response.json()
                 # output = result.get("response", "No response received")

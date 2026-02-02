@@ -7,7 +7,7 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-def generate_response(input_img, query, using_local_model):
+def generate_response(input_img, query, using_local_model, chat_history):
 
     #streamlit input to PIL image
     img = Image.open(input_img)
@@ -25,7 +25,7 @@ def generate_response(input_img, query, using_local_model):
         messages = [
             {
                 "role": "system",
-                "content": [{"type": "text", "text": "Provide responses without using special formatting, while still being descriptive."}]
+                "content": [{"type": "text", "text": f"Here is the conversation so far: {chat_history}. Continue the conversation naturally. \n Provide responses without using special formatting, while still being descriptive."}]
             },
             {
                 "role": "user",
@@ -35,7 +35,6 @@ def generate_response(input_img, query, using_local_model):
                 ]
             }
         ]
-
 
         AutoConfig.from_pretrained(
             "google/gemma-3-4b-it",
@@ -57,7 +56,7 @@ def generate_response(input_img, query, using_local_model):
         messages=[
             {
                 "role": "system", 
-                "content": [{"type": "text", "text": "Provide responses without using special formatting, while still being descriptive."}]
+                "content": [{"type": "text", "text": f"Here is the conversation so far: {chat_history}. Continue the conversation naturally. \n Provide responses without using special formatting, while still being descriptive."}]
             },
             {
                 "role": "user",
@@ -78,9 +77,3 @@ def generate_response(input_img, query, using_local_model):
         response = completion.choices[0].message.content
 
     return response
-
-
-# img_as_pil = Image.open('test_img.jpg')
-
-# print(generate_response(img_as_pil, "what color is the car", True))
-# print(generate_response(img_as_pil, "what color is the car", False))
