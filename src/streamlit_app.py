@@ -1,4 +1,5 @@
 import streamlit as st
+import response as rp
 from db import create_connection, create_table, insert_log, close_connection
 
 st.set_page_config(page_title="VLM Chat", page_icon=":robot_face:", layout="wide")
@@ -57,9 +58,9 @@ if st.session_state.logged_in:
                 chat_history_str = "\n".join([f"{role}: {msg}" for role, msg in st.session_state.chat_history])
                 
                 if use_local_model:
-                    response = query #call function with local model
+                    response = rp.generate_response(image, query, True)
                 else:
-                    response = query #call function with inference model
+                    response = rp.generate_response(image, query, False)
                 
                 # result = response.json()
                 # output = result.get("response", "No response received")

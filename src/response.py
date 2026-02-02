@@ -1,0 +1,80 @@
+from transformers import pipeline, AutoConfig
+from huggingface_hub import InferenceClient
+import io
+import base64
+from PIL import Image
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+def generate_response(img, query, using_local_model):
+
+    #Changing the PIL image to bytes so we can pass it into the message
+    buffer = io.BytesIO()
+    img.save(buffer, format='PNG')
+    img_as_bytes = base64.b64encode(buffer.getvalue()).decode('utf-8')
+
+    response = ""
+
+    if(using_local_model):
+        print("LOCAL")
+
+        messages = [
+            {
+                "role": "system",
+                "content": [{"type": "text", "text": "You are a helpful assistant."}]
+            },
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image", "url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/p-blog/candy.JPG"},
+                    {"type": "text", "text": "What animal is on the candy?"}
+                ]
+            }
+        ]
+
+
+        AutoConfig.from_pretrained(
+            "google/gemma-3-4b-it",
+            token=os.environ["HF_TOKEN"]
+        )
+        
+        pipe = pipeline(
+            "image-text-to-text",
+            model="google/gemma-3-4b-it",
+            )
+
+        output = pipe(messages, max_new_tokens=200)
+        print(output[0]["generated_text"][-1]["content"])
+
+    else:
+        print("API")
+
+        messages=[
+            {
+                "role": "system", 
+                "content": "Provide responses without using special formatting, while still being descriptive."
+            },
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": query},
+                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_as_bytes}"}}
+                ],
+            }
+        ]
+        client = InferenceClient(token=os.environ["HF_TOKEN"])
+
+        completion = client.chat.completions.create(
+            model="google/gemma-3-27b-it:featherless-ai",
+            messages=messages,
+            max_tokens=500
+        )
+
+        response = completion.choices[0].message.content
+
+    return response
+
+
+img_as_pil = Image.open('test_img.jpeg')
+print(generate_response(img_as_pil, "what color is the car", True))
