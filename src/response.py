@@ -77,3 +77,5 @@ def generate_response(input_img, query, using_local_model, chat_history):
         response = completion.choices[0].message.content
 
     return response
+
+#test
