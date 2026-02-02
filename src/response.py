@@ -22,13 +22,13 @@ def generate_response(img, query, using_local_model):
         messages = [
             {
                 "role": "system",
-                "content": [{"type": "text", "text": "You are a helpful assistant."}]
+                "content": [{"type": "text", "text": "Provide responses without using special formatting, while still being descriptive."}]
             },
             {
                 "role": "user",
                 "content": [
-                    {"type": "image", "url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/p-blog/candy.JPG"},
-                    {"type": "text", "text": "What animal is on the candy?"}
+                    {"type": "image", "image": f"data:image/png;base64,{img_as_bytes}"},
+                    {"type": "text", "text": query}
                 ]
             }
         ]
@@ -53,7 +53,7 @@ def generate_response(img, query, using_local_model):
         messages=[
             {
                 "role": "system", 
-                "content": "Provide responses without using special formatting, while still being descriptive."
+                "content": [{"type": "text", "text": "Provide responses without using special formatting, while still being descriptive."}]
             },
             {
                 "role": "user",
@@ -76,5 +76,7 @@ def generate_response(img, query, using_local_model):
     return response
 
 
-img_as_pil = Image.open('test_img.jpeg')
+img_as_pil = Image.open('test_img.jpg')
+
 print(generate_response(img_as_pil, "what color is the car", True))
+print(generate_response(img_as_pil, "what color is the car", False))
