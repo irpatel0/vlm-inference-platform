@@ -8,7 +8,7 @@ class TestChatVLM(unittest.TestCase):
     @patch("src.response.AutoConfig")
     @patch("src.response.Image.open")
     @patch.dict(os.environ, {"HF_TOKEN": "test_token"})
-    def test_chat_vlm_response_local(self, mock_open, mock_pipeline, mock_autoconfig):
+    def test_chat_vlm_response_local(self, mock_open, mock_autoconfig, mock_pipeline):
         # test if a response is generated for a given query and image
         mock_img = MagicMock()
         mock_img.save = MagicMock()
