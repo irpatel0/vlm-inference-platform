@@ -5,9 +5,10 @@ import src.response as rp
 
 class TestChatVLM(unittest.TestCase):
     @patch("src.response.pipeline")
+    @patch("src.response.AutoConfig")
     @patch("src.response.Image.open")
     @patch.dict(os.environ, {"HF_TOKEN": "test_token"})
-    def test_chat_vlm_response_local(self, mock_open, mock_pipeline):
+    def test_chat_vlm_response_local(self, mock_open, mock_pipeline, mock_autoconfig):
         # test if a response is generated for a given query and image
         mock_img = MagicMock()
         mock_img.save = MagicMock()
@@ -26,6 +27,9 @@ class TestChatVLM(unittest.TestCase):
         self.assertEqual(response, "This is a test response")
         mock_open.assert_called_once_with(image)
         
+        mock_autoconfig.from_pretrained.assert_called_once_with(
+            "google/gemma-3-4b-it", token="test_token"
+        )
         mock_pipeline.assert_called_once_with(
             "image-text-to-text",
             model="google/gemma-3-4b-it"
