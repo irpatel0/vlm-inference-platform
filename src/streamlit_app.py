@@ -36,7 +36,7 @@ with st.sidebar:
         use_local_model = st.checkbox("Use local model", value=False)
 
 if hf_btn:
-    login_result = True #call function to login
+    login_result = rp.login_hf(hf_token)
     if login_result:
         st.session_state.logged_in = True
         st.success("Login successful")
@@ -62,6 +62,7 @@ if st.session_state.logged_in:
                 if use_local_model:
                     response = rp.generate_response(image, query, True, chat_history_str)
                 else:
+                    print("calling api")
                     response = rp.generate_response(image, query, False, chat_history_str)
                 
                 # result = response.json()
