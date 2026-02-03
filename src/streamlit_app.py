@@ -29,9 +29,11 @@ for role, msg in st.session_state.chat_history:
     st.chat_message(role).markdown(msg)
 
 with st.sidebar:
-    use_local_model = st.checkbox("Use local model", value=False)
+    st.text("Login to Hugging Face using your HF token before using the chatbot")
     hf_token = st.text_input("Hugging Face Token", type="password")
     hf_btn = st.button("Login")
+    with st.expander("Model Selection"):
+        use_local_model = st.checkbox("Use local model", value=False)
 
 if hf_btn:
     login_result = True #call function to login
