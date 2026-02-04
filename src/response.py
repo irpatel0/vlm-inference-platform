@@ -5,12 +5,9 @@ import base64
 from PIL import Image
 import os
 from dotenv import load_dotenv
-from huggingface_hub import login
-#load_dotenv()
+load_dotenv()
 
-def login_hf(hf_token):
-    login(token=hf_token)
-    return True
+HF_TOKEN = os.getenv("HF_TOKEN")
 
 def generate_response(input_img, query, using_local_model, chat_history):
 
@@ -42,7 +39,8 @@ def generate_response(input_img, query, using_local_model, chat_history):
         ]
 
         AutoConfig.from_pretrained(
-            "google/gemma-3-4b-it"
+            "google/gemma-3-4b-it",
+            token=HF_TOKEN
         )
         
         pipe = pipeline(
@@ -70,7 +68,8 @@ def generate_response(input_img, query, using_local_model, chat_history):
                 ],
             }
         ]
-        client = InferenceClient()
+        client = InferenceClient(token=HF_TOKEN)
+
         print("reached client")
         completion = client.chat.completions.create(
             model="google/gemma-3-27b-it:featherless-ai",
