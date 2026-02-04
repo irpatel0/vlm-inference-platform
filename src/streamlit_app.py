@@ -29,6 +29,8 @@ with st.sidebar:
 
 image = st.file_uploader("Upload an image", type=["png", "jpg", "jpeg"])
 st.session_state.uploaded_image = image
+if image is not None:
+    st.image(image)
 query = st.chat_input("Ask a question about the image")
 
 if query:

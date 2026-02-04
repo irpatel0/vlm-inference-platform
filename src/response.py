@@ -4,6 +4,7 @@ import io
 import base64
 from PIL import Image
 import os
+import time
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -23,6 +24,7 @@ def generate_response(input_img, query, using_local_model, chat_history):
 
     if(using_local_model):
         print("LOCAL")
+        start_time = time.time()
 
         messages = [
             {
@@ -51,9 +53,12 @@ def generate_response(input_img, query, using_local_model, chat_history):
         output = pipe(messages, max_new_tokens=200)
 
         response = output[0]["generated_text"][-1]["content"]
+        run_time = time.time() - start_time
+        print(f"Local response took {run_time} seconds")
 
     else:
         print("API")
+        start_time = time.time()
 
         messages=[
             {
@@ -77,6 +82,8 @@ def generate_response(input_img, query, using_local_model, chat_history):
             max_tokens=500
         )
         print("reached completion")
+        run_time = time.time() - start_time
+        print(f"API response took {run_time} seconds")
 
         response = completion.choices[0].message.content
 
