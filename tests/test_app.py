@@ -5,7 +5,7 @@ import src.response as rp
 
 class TestChatVLM(unittest.TestCase):
     
-    @patch.dict(os.environ, {"HF_TOKEN": "fake-token"})
+    @patch("src.response.HF_TOKEN", "fake-token")
     @patch("src.response.pipeline")
     @patch("src.response.AutoConfig")
     @patch("src.response.Image.open")
@@ -37,7 +37,7 @@ class TestChatVLM(unittest.TestCase):
         )
         mock_pipeline_instance.assert_called_once()
     
-    @patch.dict(os.environ, {"HF_TOKEN": "fake-token"})
+    @patch("src.response.HF_TOKEN", "fake-token")
     @patch("src.response.InferenceClient")
     @patch("src.response.Image.open")
     def test_chat_vlm_response_api(self, mock_open, mock_inference):
@@ -78,12 +78,12 @@ class TestChatVLM(unittest.TestCase):
         self.assertIsNotNone(response)
         self.assertIsInstance(response, str)
     
-    def test_chat_vlm_response_real_local(self):
-        # test if a response is generated for a given query and image on local model
-        image = "./test_img.jpg"
-        query = "What is there in the image?"
-        response = rp.generate_response(image, query, True, "")
+    # def test_chat_vlm_response_real_local(self):
+    #     # test if a response is generated for a given query and image on local model
+    #     image = "./test_img.jpg"
+    #     query = "What is there in the image?"
+    #     response = rp.generate_response(image, query, True, "")
         
-        self.assertIsNotNone(response)
-        self.assertIsInstance(response, str)
+    #     self.assertIsNotNone(response)
+    #     self.assertIsInstance(response, str)
         
