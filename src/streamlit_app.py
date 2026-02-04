@@ -22,8 +22,9 @@ for role, msg in st.session_state.chat_history:
 
 with st.sidebar:
     with st.expander("Model Selection"):
-        st.text("Selecting local model will run the model locally instead of using Hugging Face Inference")
         use_local_model = st.checkbox("Use local model", value=False)
+        st.info("Selecting local model will run the model locally (responses may take longer to generate).", icon="ℹ️")
+        
 
 
 image = st.file_uploader("Upload an image", type=["png", "jpg", "jpeg"])
