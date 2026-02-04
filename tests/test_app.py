@@ -7,9 +7,7 @@ class TestChatVLM(unittest.TestCase):
     @patch("src.response.pipeline")
     @patch("src.response.AutoConfig")
     @patch("src.response.Image.open")
-    @patch.dict(os.environ, {"HF_TOKEN": "test_token"})
     def test_chat_vlm_response_local(self, mock_open, mock_autoconfig, mock_pipeline):
-        # test if a response is generated for a given query and image
         mock_img = MagicMock()
         mock_img.save = MagicMock()
         mock_open.return_value = mock_img
@@ -28,7 +26,7 @@ class TestChatVLM(unittest.TestCase):
         mock_open.assert_called_once_with(image)
         
         mock_autoconfig.from_pretrained.assert_called_once_with(
-            "google/gemma-3-4b-it", token="test_token"
+            "google/gemma-3-4b-it"
         )
         mock_pipeline.assert_called_once_with(
             "image-text-to-text",
@@ -38,7 +36,6 @@ class TestChatVLM(unittest.TestCase):
         
     @patch("src.response.InferenceClient")
     @patch("src.response.Image.open")
-    @patch.dict(os.environ, {"HF_TOKEN": "test_token"})
     def test_chat_vlm_response_api(self, mock_open, mock_inference):
         # test if a response is generated for a given query and image
         mock_img = MagicMock()
@@ -64,12 +61,21 @@ class TestChatVLM(unittest.TestCase):
         mock_inference.assert_called_once()
         mock_client_instance.chat.completions.create.assert_called_once()
 
-    # def test_chat_vlm_response(self):
-    #     # test if a response is generated for a given query and image
-    #     image = "./test_img.jpg"
-    #     query = "What is there in the image?"
-    #     response = rp.generate_response(image, query, False, "")
+    def test_chat_vlm_response_real_api(self):
+        # test if a response is generated for a given query and image on api
+        image = "./test_img.jpg"
+        query = "What is there in the image?"
+        response = rp.generate_response(image, query, False, "")
         
-    #     self.assertIsNotNone(response)
-    #     self.assertIsInstance(response, str)
+        self.assertIsNotNone(response)
+        self.assertIsInstance(response, str)
+    
+    def test_chat_vlm_response_real_local(self):
+        # test if a response is generated for a given query and image on local model
+        image = "./test_img.jpg"
+        query = "What is there in the image?"
+        response = rp.generate_response(image, query, True, "")
+        
+        self.assertIsNotNone(response)
+        self.assertIsInstance(response, str)
         
