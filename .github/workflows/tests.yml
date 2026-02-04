@@ -12,7 +12,8 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      API_TOKEN: ${{ secrets.API_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      RUN_REAL_API_TESTS: "1"
 
     steps:
     - uses: actions/checkout@v4

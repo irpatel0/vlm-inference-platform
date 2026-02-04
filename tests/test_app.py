@@ -4,6 +4,8 @@ from unittest.mock import MagicMock, patch
 import src.response as rp
 
 class TestChatVLM(unittest.TestCase):
+    
+    @patch.dict(os.environ, {"HF_TOKEN": "fake-token"})
     @patch("src.response.pipeline")
     @patch("src.response.AutoConfig")
     @patch("src.response.Image.open")
@@ -26,14 +28,16 @@ class TestChatVLM(unittest.TestCase):
         mock_open.assert_called_once_with(image)
         
         mock_autoconfig.from_pretrained.assert_called_once_with(
-            "google/gemma-3-4b-it"
+            "google/gemma-3-4b-it",
+            token=os.getenv("HF_TOKEN")
         )
         mock_pipeline.assert_called_once_with(
             "image-text-to-text",
             model="google/gemma-3-4b-it"
         )
         mock_pipeline_instance.assert_called_once()
-        
+    
+    @patch.dict(os.environ, {"HF_TOKEN": "fake-token"})
     @patch("src.response.InferenceClient")
     @patch("src.response.Image.open")
     def test_chat_vlm_response_api(self, mock_open, mock_inference):
@@ -61,6 +65,10 @@ class TestChatVLM(unittest.TestCase):
         mock_inference.assert_called_once()
         mock_client_instance.chat.completions.create.assert_called_once()
 
+    @unittest.skipUnless(
+        os.getenv("RUN_REAL_API_TESTS") == "1",
+        "Real HF API test"
+    )
     def test_chat_vlm_response_real_api(self):
         # test if a response is generated for a given query and image on api
         image = "./test_img.jpg"
