@@ -29,7 +29,7 @@ class TestChatVLM(unittest.TestCase):
         
         mock_autoconfig.from_pretrained.assert_called_once_with(
             "google/gemma-3-4b-it",
-            token=os.getenv("HF_TOKEN")
+            token=rp.HF_TOKEN
         )
         mock_pipeline.assert_called_once_with(
             "image-text-to-text",
