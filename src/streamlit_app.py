@@ -46,12 +46,7 @@ if query:
             if use_local_model:
                 response = rp.generate_response(image, query, True, chat_history_str)
             else:
-                print("calling api")
                 response = rp.generate_response(image, query, False, chat_history_str)
-            
-            print(response)
-            # result = response
-            # output = result
         
         st.chat_message("assistant").markdown(response)
 

@@ -75,13 +75,12 @@ def generate_response(input_img, query, using_local_model, chat_history):
         ]
         client = InferenceClient(token=HF_TOKEN)
 
-        print("reached client")
         completion = client.chat.completions.create(
             model="google/gemma-3-27b-it:featherless-ai",
             messages=messages,
             max_tokens=500
         )
-        print("reached completion")
+        
         run_time = time.time() - start_time
         print(f"API response took {run_time} seconds")
 
@@ -89,4 +88,3 @@ def generate_response(input_img, query, using_local_model, chat_history):
 
     return response
 
-#test
