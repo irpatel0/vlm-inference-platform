@@ -92,8 +92,8 @@ The chatbot handles one image at a time. Response times depend on the hardware u
 
 ## Authors and Contributions
 
-- **Ishaan Patel** implemented the Gemma responses and chat history, automated server recovery, containerized the backend, instrumented the application with Prometheus, and configured the AWS deployment workflow.
-- **Sai Teja Sunku** worked on the Streamlit frontend, VM setup, frontend container, Docker Compose configuration, Grafana dashboards, and deployments to Azure and Google Cloud.
+- **Ishaan Patel** implemented the Gemma responses and chat history, automated server recovery, containerized the backend, implemented metric logging and visualization with Grafana & Prometheus, and configured the AWS deployment workflow.
+- **Sai Teja Sunku** worked on the Streamlit frontend, VM setup, frontend container, Docker Compose configuration, Ngrok tunnel setup, and deployments to Azure and Google Cloud.
 
 **Original repositories**
 
