@@ -1,6 +1,6 @@
 # Multimodal AI Inference, Deployment, and Monitoring
 
-We developed an Image-Text to Text interactive chatbot using Hugging Face technology. The chatbot takes user input of an image and a query about the image and responds back with an answer to the query. Past queries and responses are stored and provided to the model as a system instruction. This allows the user to ask follow-up questions about the same image.
+We developed an Image-Text to Text interactive chatbot using Hugging Face. The chatbot takes user input of an image and a query about the image and responds back with an answer to the query. Past queries and responses are stored and provided to the model as a system instruction. This allows the user to ask follow-up questions about the same image.
 
 ## Application Demo
 
@@ -91,6 +91,8 @@ Stages 2–4 contain the deployment scripts, Docker configurations, monitoring d
 The chatbot handles one image at a time. Response times depend on the hardware used for local inference and the availability of the hosted model. The original VM, tunnel, and cloud deployments have been decommissioned.
 
 ## Authors and Contributions
+
+[Ishaan Patel](https://github.com/irpatel0) · [Sai Teja Sunku](https://github.com/SaiTeja6304)
 
 - **Ishaan Patel** implemented the Gemma responses and chat history, automated server recovery, containerized the backend, implemented metric logging and visualization with Grafana & Prometheus, and configured the AWS deployment workflow.
 - **Sai Teja Sunku** worked on the Streamlit frontend, VM setup, frontend container, Docker Compose configuration, Ngrok tunnel setup, and deployments to Azure and Google Cloud.
